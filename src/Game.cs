@@ -28,9 +28,12 @@ public class Game : MonoBehaviour
     public static int fredPlace = 3;
 
     public GameObject camwo;
+    public GameObject camwc;
     public GameObject camwi;
+    public GameObject pause;
 
-    
+    private GameObject actSc;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,38 +44,58 @@ public class Game : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (SceneManager.GetActiveScene().buildIndex != 14)
+        if (Input.GetKeyDown(KeyCode.Escape) && !camwi.activeSelf)
         {
-            currentTime -= Time.deltaTime;
-            if (currentTime <= 0)
+            isRunning = !isRunning;
+            pause.SetActive(isRunning);
+            if (!isRunning)
             {
-                currentTime = 0;
-                isRunning = false;
-                Win();// Âûçûâàåì äåéñòâèå ïî îêîí÷àíèè
-            }
-            if (SceneManager.GetActiveScene().buildIndex == 2) UpdateDisplay();
-            if (SceneManager.GetActiveScene().buildIndex != 2)
-            {
-                if(SceneManager.GetActiveScene().buildIndex == fredPlace)
+                if (camwo.activeSelf)
                 {
+                    actSc = camwo;
                     camwo.SetActive(false);
-                    camwi.SetActive(true);
                 }
                 else
                 {
-                    camwo.SetActive(true);
-                    camwi.SetActive(false);
+                    actSc = camwc;
+                    camwc.SetActive(false);
                 }
-            } 
+                pause.SetActive(true);
+            }
+            else
+            {
+                pause.SetActive(false);
+                actSc.SetActive(true);
+            }
         }
         else
         {
-            if (Input.GetKeyDown(KeyCode.Return))
+            if (isRunning)
             {
-                SceneManager.LoadScene(0);
+                currentTime -= Time.deltaTime;
+                if (currentTime <= 0)
+                {
+                    currentTime = 0;
+                    isRunning = false;
+                    Win();// Ã‚Ã»Ã§Ã»Ã¢Ã Ã¥Ã¬ Ã¤Ã¥Ã©Ã±Ã²Ã¢Ã¨Ã¥ Ã¯Ã® Ã®ÃªÃ®Ã­Ã·Ã Ã­Ã¨Ã¨
+                }
+                if (SceneManager.GetActiveScene().buildIndex == 2) UpdateDisplay();
+                if (SceneManager.GetActiveScene().buildIndex != 2)
+                {
+                    if (SceneManager.GetActiveScene().buildIndex == fredPlace)
+                    {
+                        camwo.SetActive(false);
+                        camwi.SetActive(true);
+                    }
+                    else
+                    {
+                        camwo.SetActive(true);
+                        camwi.SetActive(false);
+                    }
+                }
+                Move();
             }
         }
-        Move();
         if (fredPlace == 2)
         {
             isRunning = false;
@@ -80,6 +103,7 @@ public class Game : MonoBehaviour
             camwi.SetActive(true);
         }
     }
+
 
     public void SetCamWo( bool ch)
     {
@@ -121,9 +145,9 @@ public class Game : MonoBehaviour
     void Move()
     {
         System.Random random = new System.Random();
-        if (Mathf.FloorToInt(currentTime % 60) == 0)
+        if ((fredPlace == 7 || fredPlace == 10) && camwo.activeSelf && Mathf.FloorToInt(currentTime % 60) % 10 == 0)
         {
-            fredPlace = random.Next(2, 14);
+            fredPlace = 2;
         }
         else if (Mathf.FloorToInt(currentTime % 60) % 10 == 0)
         {
@@ -154,4 +178,35 @@ public class Game : MonoBehaviour
     {
         SceneManager.LoadScene(2);
     }
+
+    public void CloseDoor()
+    {
+        camwo.SetActive(false);
+        camwc.SetActive(true);
+    }
+    public void OpenDoor()
+    {
+        camwo.SetActive(true);
+        camwc.SetActive(false);
+    }
+
+    public void Conti()
+    {
+        pause.SetActive(false);
+        actSc.SetActive(true);
+        isRunning = !isRunning;
+    }
+
+    public void MainMenu()
+    {
+        Game manager = Game.Instance;
+        manager.SetCurTime(360);
+        Destroy(Game.Instance.gameObject);
+        SceneManager.LoadScene(0);
+    }
+    public void CloseApp()
+    {
+        Application.Quit();
+    }
+
 }
