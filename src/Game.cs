@@ -77,7 +77,7 @@ public class Game : MonoBehaviour
                 {
                     currentTime = 0;
                     isRunning = false;
-                    Win();// Вызываем действие по окончании
+                    Win();// Г‚Г»Г§Г»ГўГ ГҐГ¬ Г¤ГҐГ©Г±ГІГўГЁГҐ ГЇГ® Г®ГЄГ®Г­Г·Г Г­ГЁГЁ
                 }
                 if (SceneManager.GetActiveScene().buildIndex == 2) UpdateDisplay();
                 if (SceneManager.GetActiveScene().buildIndex != 2)
